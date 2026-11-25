@@ -4,6 +4,7 @@ namespace New_Recipe_API.DbContexts
 {
     public class APIDbContext : DbContext
     {
+        /*
         public APIDbContext(DbContextOptions<APIDbContext> options) : base(options)
         {
 
@@ -11,6 +12,6 @@ namespace New_Recipe_API.DbContexts
 
         public DbSet<Recipe> Recipes { get; set; }
         public DbSet<User> Users { get; set; }
-
+        */
     }
 }
