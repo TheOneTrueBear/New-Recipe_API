@@ -31,18 +31,21 @@ namespace New_Recipe_API.Controllers
             return _repo.GetById(id);
         }
 
+        [EnableCors("MyWebsite")]
         [HttpPost]
         public User AddRecipe([FromBody] User user)
         {
             return _repo.Add(user);
         }
 
+        [EnableCors("MyWebsite")]
         [HttpPut("{id}")]
         public User UpdateRecipe([FromBody] User data, int id)
         {
             return _repo.Edit(id, data);
         }
 
+        [EnableCors("MyWebsite")]
         [HttpDelete("{id}")]
         public User DeleteRecipe(int id)
         {

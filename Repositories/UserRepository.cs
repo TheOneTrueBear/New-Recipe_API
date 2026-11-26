@@ -34,30 +34,41 @@ namespace New_Recipe_API.Repositories
             return user;
         }
 
-        public User GetById(int id)
+        public User? GetById(int id)
         {
-            User user = _users.First(r => r.Id == id);
+            User? user = _users.FirstOrDefault(r => r.Id == id, null);
 
-            return user;
+            if (user is not null)
+            {
+                return user;
+            }
+            return null;
         }
 
-        public User Edit(int id, User data)
+        public User? Edit(int id, User data)
         {
-            User User = GetById(id);
+            User? User = GetById(id);
 
-            User.UserName = data.UserName;
-            User.Password = data.Password;
+            if (User is not null)
+            {
+                User.UserName = data.UserName;
+                User.Password = data.Password;
 
-            return User;
+                return User;
+            }
+            return null;
         }
 
-        public User Delete(int id)
+        public User? Delete(int id)
         {
-            User user = GetById(id);
+            User? user = GetById(id);
+            if (user is not null)
+            {
+                _users.Remove(user);
+                return user;
+            }
+            return null;
 
-            _users.Remove(user);
-
-            return user;
         }
     }
 }
